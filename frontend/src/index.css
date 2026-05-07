@@ -4,7 +4,7 @@
 
 @layer base {
   body {
-    @apply bg-white text-textPrimary;
+    @apply bg-slate-50 text-textPrimary;
   }
 
   [dir="rtl"] {
@@ -18,23 +18,23 @@
 
 @layer components {
   .btn-primary {
-    @apply bg-primary text-white px-4 py-2 rounded-lg hover:bg-primary/90 transition-colors font-medium;
+    @apply inline-flex items-center justify-center rounded-xl bg-primary px-4 py-2 font-semibold text-white shadow-sm transition hover:bg-primaryDark;
   }
 
   .btn-secondary {
-    @apply bg-gray-200 text-textPrimary px-4 py-2 rounded-lg hover:bg-gray-300 transition-colors font-medium;
+    @apply inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white px-4 py-2 font-semibold text-slate-700 transition hover:border-primary hover:text-primary;
   }
 
   .btn-accent {
-    @apply bg-accent text-white px-4 py-2 rounded-lg hover:bg-accent/90 transition-colors font-medium;
+    @apply inline-flex items-center justify-center rounded-xl bg-growth px-4 py-2 font-semibold text-white shadow-sm transition hover:bg-growth/90;
   }
 
   .input-field {
-    @apply w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent;
+    @apply w-full rounded-xl border border-slate-300 px-4 py-3 text-slate-900 placeholder:text-slate-400 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-primary;
   }
 
   .label {
-    @apply block text-sm font-medium text-textPrimary mb-2;
+    @apply mb-2 block text-sm font-semibold text-slate-700;
   }
 }
 
