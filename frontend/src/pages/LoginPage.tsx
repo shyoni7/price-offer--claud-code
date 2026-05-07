@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useAuthStore } from '@/stores/authStore';
-import { FileText } from 'lucide-react';
+import { Building2, LockKeyhole, ShieldCheck } from 'lucide-react';
 
 export function LoginPage() {
   const [email, setEmail] = useState('');
@@ -18,27 +18,50 @@ export function LoginPage() {
 
     try {
       await login(email, password);
-      navigate('/');
+      navigate('/dashboard');
     } catch (err: any) {
-      setError(err.response?.data?.message || 'שגיאה בהתחברות');
+      setError(err.response?.data?.message || 'שגיאה בהתחברות. בדקו את פרטי המשתמש ונסו שוב.');
     } finally {
       setIsLoading(false);
     }
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-primary/5 via-white to-accent/5 flex items-center justify-center" dir="rtl">
-      <div className="max-w-md w-full mx-4">
-        <div className="bg-white rounded-2xl shadow-xl p-8">
-          <div className="flex flex-col items-center mb-8">
-            <div className="flex items-center gap-2 mb-2">
-              <FileText className="text-primary" size={40} />
-              <div className="text-3xl font-bold">
-                <span className="text-primary">ORTAM</span>
-                <span className="text-accent"> AI</span>
-              </div>
+    <div className="min-h-screen bg-gradient-to-br from-primary/10 via-white to-turquoise/10 flex items-center justify-center px-4" dir="rtl">
+      <div className="grid w-full max-w-5xl overflow-hidden rounded-[2rem] bg-white shadow-2xl shadow-slate-900/10 lg:grid-cols-[0.9fr_1.1fr]">
+        <aside className="bg-gradient-to-b from-primaryDark to-primary p-8 text-white lg:p-10">
+          <Link to="/" className="mb-10 inline-flex items-center gap-3">
+            <div className="rounded-2xl bg-white/12 p-3">
+              <Building2 size={30} />
             </div>
-            <h2 className="text-xl text-textSecondary">מערכת יצירת מסמכים</h2>
+            <div>
+              <p className="text-sm text-cyan-100">החברה הכלכלית חדרה</p>
+              <p className="text-xl font-bold">חממת העסקים</p>
+            </div>
+          </Link>
+
+          <h1 className="text-3xl font-bold leading-tight">כניסה מאובטחת למערכת ניהול החממה</h1>
+          <p className="mt-4 leading-8 text-cyan-50">
+            גישה למנהלי חממה, אדמין, נציגי עירייה, עסקים, מנטורים, יועצים וספקים בהתאם להרשאות התפקיד.
+          </p>
+
+          <div className="mt-8 space-y-4">
+            <div className="flex items-center gap-3 rounded-2xl bg-white/10 p-4">
+              <ShieldCheck className="text-growthLight" size={24} />
+              <span>דירוג סיכון מוצג רק למנהלי חממה ואדמין</span>
+            </div>
+            <div className="flex items-center gap-3 rounded-2xl bg-white/10 p-4">
+              <LockKeyhole className="text-growthLight" size={24} />
+              <span>מידע פנימי רגיש מופרד ממשתמשי צפייה ועסקים</span>
+            </div>
+          </div>
+        </aside>
+
+        <section className="p-8 lg:p-10">
+          <div className="mb-8">
+            <p className="text-sm font-semibold text-turquoise">כניסת משתמשים</p>
+            <h2 className="mt-2 text-3xl font-bold text-primaryDark">ברוכים הבאים</h2>
+            <p className="mt-2 text-slate-600">התחברו כדי להמשיך לדאשבורד התפקיד שלכם.</p>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-6">
@@ -49,7 +72,7 @@ export function LoginPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 className="input-field"
-                placeholder="your.email@ortam.ai"
+                placeholder="name@example.com"
                 required
                 autoFocus
               />
@@ -62,13 +85,13 @@ export function LoginPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 className="input-field"
-                placeholder="••••••••"
+                placeholder="הקלידו סיסמה"
                 required
               />
             </div>
 
             {error && (
-              <div className="bg-red-50 text-red-600 p-3 rounded-lg text-sm">
+              <div className="rounded-2xl border border-red-200 bg-red-50 p-3 text-sm text-red-700">
                 {error}
               </div>
             )}
@@ -76,16 +99,21 @@ export function LoginPage() {
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full btn-primary disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full btn-primary py-3 disabled:cursor-not-allowed disabled:opacity-50"
             >
-              {isLoading ? 'מתחבר...' : 'התחברות'}
+              {isLoading ? 'מתחבר...' : 'כניסה למערכת'}
             </button>
           </form>
 
-          <div className="mt-6 text-center text-sm text-textSecondary">
-            <p>מערכת פנימית לעובדי ORTAM AI בלבד</p>
+          <div className="mt-8 grid gap-3 border-t border-slate-200 pt-6 text-sm text-slate-600 sm:grid-cols-2">
+            <Link to="/register/business" className="rounded-2xl bg-slate-50 p-4 font-medium transition hover:bg-primary/10 hover:text-primary">
+              הרשמה כעסק / יזם
+            </Link>
+            <Link to="/register/professional" className="rounded-2xl bg-slate-50 p-4 font-medium transition hover:bg-primary/10 hover:text-primary">
+              הרשמה כיועץ / מנטור / ספק
+            </Link>
           </div>
-        </div>
+        </section>
       </div>
     </div>
   );

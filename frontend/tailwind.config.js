@@ -7,10 +7,14 @@ export default {
   theme: {
     extend: {
       colors: {
-        primary: '#06B6D4',
-        accent: '#FF2F87',
+        primary: '#0F6CBD',
+        primaryDark: '#0B3F75',
+        turquoise: '#10B8C7',
+        growth: '#18A058',
+        growthLight: '#A7F3D0',
+        accent: '#10B8C7',
         textPrimary: '#1F2937',
-        textSecondary: '#6B7280',
+        textSecondary: '#64748B',
       },
       fontFamily: {
         hebrew: ['Heebo', 'sans-serif'],
